@@ -139,7 +139,7 @@ namespace Company.Orion.Infra.Data.Migrations
             migrationBuilder.InsertData(
                 table: "User",
                 columns: new[] { "UserId", "CreatedAt", "Email", "LastUpdated", "Name", "Password", "Profile", "PublicId" },
-                values: new object[] { 923165498765432123L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "adm@orionapi.com", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Orion Admin User", "3c9909afec25354d551dae21590bb26e38d53f2173b8d3dc3eee4c047e7ab1c1eb8b85103e3be7ba613b31bb5c9c36214dc9f14a42fd7a2fdb84856bca5c44c2", 1, "16537902-1ca7-49ca-82e5-0be137f9aeeb" });
+                values: new object[] { 923165498765432123L, new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "adm@orion.com", new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Orion Admin User", "3c9909afec25354d551dae21590bb26e38d53f2173b8d3dc3eee4c047e7ab1c1eb8b85103e3be7ba613b31bb5c9c36214dc9f14a42fd7a2fdb84856bca5c44c2", 1, "16537902-1ca7-49ca-82e5-0be137f9aeeb" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_RefreshToken_Email",
@@ -177,5 +177,4 @@ namespace Company.Orion.Infra.Data.Migrations
         }
     }
 }
-
 #endif
