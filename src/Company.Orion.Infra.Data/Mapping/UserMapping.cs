@@ -4,7 +4,6 @@ using System;
 using Company.Orion.Domain.Core.Entities.Enuns;
 using Company.Orion.Domain.Core.Entities;
 using Company.Orion.Domain.Core.Extensions;
-using System.Globalization;
 
 namespace Company.Orion.Infra.Data.Mapping;
 
@@ -28,10 +27,10 @@ public class UserMapping : IEntityTypeConfiguration<User>
             {
                 UserId = 923165498765432123,
                 PublicId = "16537902-1ca7-49ca-82e5-0be137f9aeeb",
-                CreatedAt = DateTime.Parse("2025-01-01", new CultureInfo("en-US")),
+                CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc),
                 Email = "adm@orion.com",
                 Name = "Orion Admin User",
-                LastUpdated = DateTime.Parse("2025-01-01", new CultureInfo("en-US")),
+                LastUpdated = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc),
                 Profile = UserProfile.Admin,
                 Password =  "123".ToSha512()
             }

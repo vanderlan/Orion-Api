@@ -38,3 +38,26 @@ jobs:
           dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=opencover  /p:CoverletOutput=coverage /p:Exclude=[xunit.*]* Orion.sln
           cp tests/Company.Orion.Test/coverage.opencover.xml opencover.xml
           dotnet sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
+
+  # The build above only sees one database. This is what who runs "dotnet new orion-api" gets.
+  template:
+    name: Template with ${{ matrix.database }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [SqlServer, PostgreSql, MongoDb]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: orion
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Create a project
+        run: |
+          dotnet new install ./orion
+          dotnet new orion-api --companyName Acme --output Rocket --systemDatabase ${{ matrix.database }}
+      - name: Build and test
+        working-directory: Rocket
+        run: dotnet test Rocket.sln
